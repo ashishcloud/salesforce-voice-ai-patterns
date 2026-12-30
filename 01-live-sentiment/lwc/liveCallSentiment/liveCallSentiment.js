@@ -27,8 +27,11 @@ export default class LiveCallSentiment extends LightningElement {
   _onTranscript = (event) => {
     const detail = event?.detail || {};
     const text = detail.content?.text || detail.content || '';
-    const speaker = detail.sender?.role || detail.sender || 'Customer';
+    const speaker = detail.sender?.role || detail.sender || 'END_USER';
     this.handleTranscriptChunk(speaker, text);
+  };
+  _onCallEnded = () => {
+    window.clearTimeout(this._debounceTimer);
   };
 
   renderedCallback() {
@@ -36,6 +39,7 @@ export default class LiveCallSentiment extends LightningElement {
     const toolkit = this.template.querySelector('lightning-service-cloud-voice-toolkit-api');
     if (toolkit) {
       toolkit.addEventListener('transcript', this._onTranscript);
+      toolkit.addEventListener('callended', this._onCallEnded);
       this._toolkitBound = true;
     }
   }
@@ -45,6 +49,7 @@ export default class LiveCallSentiment extends LightningElement {
     const toolkit = this.template.querySelector('lightning-service-cloud-voice-toolkit-api');
     if (toolkit && this._toolkitBound) {
       toolkit.removeEventListener('transcript', this._onTranscript);
+      toolkit.removeEventListener('callended', this._onCallEnded);
       this._toolkitBound = false;
     }
   }
