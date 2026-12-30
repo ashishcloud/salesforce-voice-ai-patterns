@@ -1,0 +1,33 @@
+<template>
+  <section class="vai-theme vai-card">
+    <div class="vai-head">
+      <div class="vai-head-left">
+        <span class="vai-icon score-icon">★</span>
+        <h2 class="vai-title">Call QA Scorecard</h2>
+      </div>
+      <span class="vai-pill vai-pill_brand">{overallLabel}</span>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <span class="metric-label">Empathy</span>
+        <span class="bar"><span class="bar-fill" style={empathyStyle}></span></span>
+        <span class="metric-value">{empathyLabel}</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Resolution</span>
+        <span class="bar"><span class="bar-fill" style={resolutionStyle}></span></span>
+        <span class="metric-value">{resolutionLabel}</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Policy</span>
+        <span class="bar"><span class="bar-fill" style={policyStyle}></span></span>
+        <span class="metric-value">{policyLabel}</span>
+      </div>
+    </div>
+
+    <template if:true={scorecard.coachingNote}>
+      <p class="coaching"><strong>Coaching:</strong> {scorecard.coachingNote}</p>
+    </template>
+  </section>
+</template>

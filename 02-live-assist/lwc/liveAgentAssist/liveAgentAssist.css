@@ -1,0 +1,52 @@
+@import "c/voiceAiTheme";
+
+.assist-icon {
+  background: var(--vai-violet-bg);
+  color: var(--vai-violet);
+}
+
+.say {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--vai-text);
+  margin: 0;
+}
+
+.say::before {
+  content: "\201C";
+  color: var(--vai-brand);
+  font-weight: 800;
+  margin-right: 2px;
+}
+
+.next-step {
+  display: flex;
+  align-items: baseline;
+  gap: var(--vai-space-2);
+  margin-top: var(--vai-space-3);
+  padding-top: var(--vai-space-3);
+  border-top: 1px solid var(--vai-border);
+  font-weight: 600;
+  color: var(--vai-text);
+}
+
+.arrow {
+  color: var(--vai-brand);
+  font-weight: 800;
+}
+
+.source-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vai-space-2);
+  margin-top: var(--vai-space-3);
+}
+
+.quiet-box {
+  border: 1.5px dashed var(--vai-border-strong);
+  border-radius: var(--vai-radius-inner);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: var(--vai-text-muted);
+}

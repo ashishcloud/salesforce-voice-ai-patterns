@@ -1,0 +1,55 @@
+@import "c/voiceAiTheme";
+
+.score-icon {
+  background: var(--vai-gold-bg);
+  color: var(--vai-gold);
+}
+
+.metrics {
+  display: grid;
+  gap: var(--vai-space-3);
+}
+
+.metric {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr 3rem;
+  align-items: center;
+  gap: var(--vai-space-3);
+}
+
+.metric-label {
+  color: var(--vai-text);
+  font-weight: 600;
+}
+
+.bar {
+  height: 6px;
+  border-radius: var(--vai-radius-pill);
+  background: var(--vai-track);
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--vai-radius-pill);
+  background: var(--vai-brand);
+}
+
+.bar-fill_violet {
+  background: var(--vai-violet);
+}
+
+.metric-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--vai-text);
+}
+
+.coaching {
+  border-top: 1px solid var(--vai-border);
+  margin-top: var(--vai-space-3);
+  padding-top: var(--vai-space-3);
+  color: var(--vai-text-weak);
+}

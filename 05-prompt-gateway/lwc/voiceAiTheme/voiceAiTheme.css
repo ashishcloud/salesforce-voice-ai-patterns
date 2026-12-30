@@ -1,0 +1,149 @@
+/*
+ * Shared SLDS 2 design tokens and card primitives for Salesforce Voice AI Patterns.
+ * Maps to official SLDS 2 global styling hooks (--slds-g-*) with light-theme fallbacks
+ * so every LWC adapts automatically to Salesforce Cosmos.
+ *
+ * Usage: @import "c/voiceAiTheme"; and apply class="vai-theme" on the root element.
+ */
+
+.vai-theme {
+  color-scheme: light;
+  --vai-font: var(--slds-g-font-family, -apple-system, "Salesforce Sans", "Segoe UI", Roboto, sans-serif);
+  --vai-surface: var(--slds-g-color-surface-container-1, #ffffff);
+  --vai-surface-subtle: var(--slds-g-color-surface-container-2, #f8f9fb);
+  --vai-surface-tint: #eef4ff;
+  --vai-border: var(--slds-g-color-border-1, #e2e5ea);
+  --vai-border-strong: var(--slds-g-color-border-2, #c9ced6);
+  --vai-text: var(--slds-g-color-on-surface-3, #03234d);
+  --vai-text-weak: var(--slds-g-color-on-surface-2, #2e3a4b);
+  --vai-text-muted: var(--slds-g-color-on-surface-1, #5c6773);
+  --vai-brand: var(--slds-g-color-accent-1, #066afe);
+  --vai-brand-strong: var(--slds-g-color-accent-2, #0250d9);
+  --vai-brand-contrast: #ffffff;
+  --vai-positive: var(--slds-g-color-success-1, #2e844a);
+  --vai-positive-bg: #ebf7e6;
+  --vai-warning: var(--slds-g-color-warning-1, #a96404);
+  --vai-warning-strong: #dd7a01;
+  --vai-warning-bg: #fff5e6;
+  --vai-negative: var(--slds-g-color-error-1, #c23934);
+  --vai-negative-bg: #fdf0ef;
+  --vai-neutral: #5c6773;
+  --vai-neutral-bg: #f1f3f6;
+  --vai-gold: #b58500;
+  --vai-gold-bg: #f5ecd2;
+  --vai-violet: var(--slds-g-color-palette-purple-50, #9050e9);
+  --vai-violet-bg: #f1ebff;
+  --vai-track: var(--slds-g-color-border-1, #e2e5ea);
+  --vai-line: #8a94a3;
+  --vai-shadow: var(--slds-g-shadow-1, 0 1px 3px rgba(3, 35, 77, 0.08), 0 4px 12px rgba(3, 35, 77, 0.05));
+  --vai-radius-card: var(--slds-g-radius-border-4, 20px);
+  --vai-radius-inner: var(--slds-g-radius-border-3, 12px);
+  --vai-radius-pill: 999px;
+  --vai-space-1: var(--slds-g-spacing-1, 4px);
+  --vai-space-2: var(--slds-g-spacing-2, 8px);
+  --vai-space-3: var(--slds-g-spacing-3, 12px);
+  --vai-space-4: var(--slds-g-spacing-4, 16px);
+
+  font-family: var(--vai-font);
+  color: var(--vai-text);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.vai-card {
+  background: var(--vai-surface);
+  border: 1px solid var(--vai-border);
+  border-radius: var(--vai-radius-card);
+  box-shadow: var(--vai-shadow);
+  padding: var(--vai-space-4);
+}
+
+.vai-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vai-space-2);
+  margin-bottom: var(--vai-space-3);
+}
+
+.vai-head-left {
+  display: flex;
+  align-items: center;
+  gap: var(--vai-space-2);
+  min-width: 0;
+}
+
+.vai-icon {
+  flex: none;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: var(--vai-radius-inner);
+  background: var(--vai-surface-tint);
+  color: var(--vai-brand);
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.vai-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--vai-text);
+}
+
+.vai-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--vai-radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.vai-pill_brand { background: var(--vai-surface-tint); color: var(--vai-brand-strong); }
+.vai-pill_positive { background: var(--vai-positive-bg); color: var(--vai-positive); }
+.vai-pill_warning { background: var(--vai-warning-bg); color: var(--vai-warning); }
+.vai-pill_negative { background: var(--vai-negative-bg); color: var(--vai-negative); }
+.vai-pill_neutral { background: var(--vai-neutral-bg); color: var(--vai-neutral); }
+
+.vai-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0.45rem 1rem;
+  border-radius: var(--vai-radius-pill);
+  font-family: var(--vai-font);
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.vai-btn_brand {
+  background: var(--vai-brand);
+  color: var(--vai-brand-contrast);
+}
+
+.vai-btn_outline {
+  background: var(--vai-surface);
+  border-color: var(--vai-border-strong);
+  color: var(--vai-text);
+}
+
+.vai-muted {
+  font-size: 0.75rem;
+  color: var(--vai-text-muted);
+}
+
+.vai-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--vai-text-muted);
+}
