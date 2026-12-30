@@ -23,6 +23,31 @@ export default class LiveCallSentiment extends LightningElement {
   _recentTurns = [];
   _debounceTimer = null;
   _requestSeq = 0;
+  _toolkitBound = false;
+  _onTranscript = (event) => {
+    const detail = event?.detail || {};
+    const text = detail.content?.text || detail.content || '';
+    const speaker = detail.sender?.role || detail.sender || 'Customer';
+    this.handleTranscriptChunk(speaker, text);
+  };
+
+  renderedCallback() {
+    if (this._toolkitBound) return;
+    const toolkit = this.template.querySelector('lightning-service-cloud-voice-toolkit-api');
+    if (toolkit) {
+      toolkit.addEventListener('transcript', this._onTranscript);
+      this._toolkitBound = true;
+    }
+  }
+
+  disconnectedCallback() {
+    window.clearTimeout(this._debounceTimer);
+    const toolkit = this.template.querySelector('lightning-service-cloud-voice-toolkit-api');
+    if (toolkit && this._toolkitBound) {
+      toolkit.removeEventListener('transcript', this._onTranscript);
+      this._toolkitBound = false;
+    }
+  }
 
   @api
   handleTranscriptChunk(speaker, text) {
