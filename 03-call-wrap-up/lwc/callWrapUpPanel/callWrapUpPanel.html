@@ -1,0 +1,45 @@
+<template>
+  <lightning-card title="Call Wrap-Up" icon-name="utility:note">
+    <div class="slds-p-around_small">
+      <lightning-textarea
+        label="Summary"
+        value={draft.summary}
+        data-field="summary"
+        onchange={handleFieldChange}
+      ></lightning-textarea>
+      <lightning-input
+        label="Issue"
+        value={draft.issue}
+        data-field="issue"
+        onchange={handleFieldChange}
+        class="slds-m-top_x-small"
+      ></lightning-input>
+      <lightning-input
+        label="Resolution"
+        value={draft.resolution}
+        data-field="resolution"
+        onchange={handleFieldChange}
+        class="slds-m-top_x-small"
+      ></lightning-input>
+      <lightning-input
+        type="toggle"
+        label="Mark Linked Case Closed"
+        checked={draft.isResolved}
+        data-field="isResolved"
+        onchange={handleToggleChange}
+        class="slds-m-top_small"
+      ></lightning-input>
+      <div class="slds-m-top_medium">
+        <lightning-button
+          variant="brand"
+          label="Save Wrap-Up"
+          disabled={isSaving}
+          onclick={handleSave}
+        ></lightning-button>
+      </div>
+      <template if:true={statusMessage}>
+        <p class="slds-text-body_small slds-m-top_x-small">{statusMessage}</p>
+      </template>
+    </div>
+  </lightning-card>
+</template>

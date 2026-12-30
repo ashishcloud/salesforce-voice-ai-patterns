@@ -1,0 +1,24 @@
+<template>
+  <template if:true={hasSuggestion}>
+    <lightning-card title="Live Agent Assist" icon-name="utility:einstein">
+      <div class="slds-p-around_small">
+        <p class="slds-text-body_regular slds-m-bottom_x-small">{suggestion.suggestedReply}</p>
+        <template if:true={suggestion.nextAction}>
+          <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_x-small">
+            <strong>Next action:</strong> {suggestion.nextAction}
+          </p>
+        </template>
+        <template if:true={suggestion.citationTitle}>
+          <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_small">
+            <strong>Source:</strong> {suggestion.citationTitle}
+          </p>
+        </template>
+        <lightning-button
+          label={copyLabel}
+          variant="brand-outline"
+          onclick={handleCopyReply}
+        ></lightning-button>
+      </div>
+    </lightning-card>
+  </template>
+</template>

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.ashishcloud.com/schemas/soft-and-intent.json",
+  "title": "Soft-AND Search Intent",
+  "description": "Separates hard eligibility constraints (must -> WHERE) from ranked preferences (prefer -> ORDER BY soft_score).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["must", "prefer"],
+  "properties": {
+    "must": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "in_stock", "max_price_usd", "budget_mode"],
+      "properties": {
+        "category": { "type": "string", "minLength": 1 },
+        "in_stock": { "type": "boolean" },
+        "max_price_usd": { "type": "number", "exclusiveMinimum": 0 },
+        "budget_mode": { "type": "string", "enum": ["strict", "flexible"] }
+      }
+    },
+    "prefer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "footprint": { "type": "string" },
+        "wood": { "type": "string" }
+      }
+    }
+  }
+}

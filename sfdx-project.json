@@ -7,6 +7,18 @@
     {
       "path": "01-live-sentiment",
       "default": false
+    },
+    {
+      "path": "02-live-assist",
+      "default": false
+    },
+    {
+      "path": "03-call-wrap-up",
+      "default": false
+    },
+    {
+      "path": "04-qa-scoring",
+      "default": false
     }
   ],
   "name": "salesforce-voice-ai-patterns",

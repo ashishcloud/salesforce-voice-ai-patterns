@@ -10,3 +10,6 @@ A 1-method interface + `@TestVisible` registry that decouples your Apex services
 
 ## How to Swap to Another LLM Runtime (e.g. Salesforce Models API)
 Create a new class implementing `PromptGateway` and return it from `PromptGatewayRegistry.current()`. Every service built on top (`01-live-sentiment` through `04-qa-scoring`) continues working unchanged.
+
+## Companion Article
+[Stop Hardcoding ConnectApi.EinsteinLLM in Your Apex Controllers](https://www.ashishcloud.com/2026/12/stop-hardcoding-einstein-llm-in-apex)
