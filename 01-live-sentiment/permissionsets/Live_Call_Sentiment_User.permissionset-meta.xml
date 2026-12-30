@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>LiveSentimentController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description>Grants access to Live Call Sentiment Apex controller and VoiceCall sentiment fields.</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>VoiceCall.Sentiment_Score__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>VoiceCall.Sentiment_Timeline__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Live Call Sentiment User</label>
+</PermissionSet>

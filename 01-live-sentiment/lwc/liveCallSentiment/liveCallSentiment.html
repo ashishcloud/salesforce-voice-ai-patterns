@@ -1,0 +1,36 @@
+<template>
+  <lightning-card title="Live Call Sentiment" icon-name="utility:sentiment_neutral">
+    <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+      <div class="header-row">
+        <span class={badgeClass}>{label} ({score})</span>
+        <span class="source-pill">{source}</span>
+      </div>
+
+      <svg class="sparkline" viewBox="0 0 220 44" role="img" aria-label="Sentiment timeline sparkline">
+        <polyline fill="none" stroke="currentColor" stroke-width="2" points={sparklinePoints}></polyline>
+      </svg>
+
+      <p class="reason">{reason}</p>
+      <template lwc:if={tip}>
+        <p class="tip"><strong>Coaching tip:</strong> {tip}</p>
+      </template>
+
+      <template lwc:if={enableDemoControls}>
+        <div class="slds-m-top_small slds-grid slds-gutters_xx-small">
+          <div class="slds-col slds-grow">
+            <lightning-input
+              label="Simulate customer utterance"
+              variant="label-hidden"
+              placeholder="Type a line (e.g. 'Third delay and I am not happy')"
+              value={demoText}
+              onchange={handleDemoInput}>
+            </lightning-input>
+          </div>
+          <div class="slds-col slds-no-flex">
+            <lightning-button label="Send" variant="brand" onclick={handleDemoSubmit}></lightning-button>
+          </div>
+        </div>
+      </template>
+    </div>
+  </lightning-card>
+</template>

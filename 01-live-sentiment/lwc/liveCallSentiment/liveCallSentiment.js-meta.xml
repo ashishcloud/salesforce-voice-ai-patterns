@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Live Call Sentiment</masterLabel>
+    <description>Two-speed live call sentiment card (instant LWC scorer + debounced Prompt Builder refinement + 24-pt SVG sparkline).</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <objects>
+                <object>VoiceCall</object>
+            </objects>
+            <property
+                name="templateName"
+                type="String"
+                default="Live_Call_Sentiment"
+                label="Prompt Builder Template API Name"
+                description="API name of the Flex Prompt Template returning sentiment JSON."/>
+            <property
+                name="debounceMs"
+                type="Integer"
+                default="800"
+                label="Debounce Window (ms)"
+                description="Milliseconds to wait after the last transcript chunk before calling Prompt Builder."/>
+            <property
+                name="enableDemoControls"
+                type="Boolean"
+                default="false"
+                label="Enable Demo Utterance Simulator"
+                description="Show a test input box on the card so you can test live scoring without an active phone call."/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>
